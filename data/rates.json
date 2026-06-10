@@ -1,0 +1,46 @@
+[
+  {
+    "id": "sample-r1001",
+    "rate_code": "R-1001",
+    "description": "Ocean freight base rate",
+    "customer": "Aster Foods",
+    "carrier": "BlueLine Logistics",
+    "effective_from": "2025-01-01",
+    "effective_through": "2027-01-15",
+    "source_file": "sample-rates.csv",
+    "imported_at": "2026-06-08T00:00:00+08:00"
+  },
+  {
+    "id": "sample-r1002",
+    "rate_code": "R-1002",
+    "description": "Regional trucking lane",
+    "customer": "Northstar Retail",
+    "carrier": "Metro Carrier",
+    "effective_from": "2025-09-01",
+    "effective_through": "2026-11-20",
+    "source_file": "sample-rates.csv",
+    "imported_at": "2026-06-08T00:00:00+08:00"
+  },
+  {
+    "id": "sample-r1003",
+    "rate_code": "R-1003",
+    "description": "Expedited air surcharge",
+    "customer": "Vertex Medical",
+    "carrier": "SkyBridge Air",
+    "effective_from": "2026-01-01",
+    "effective_through": "2026-08-28",
+    "source_file": "sample-rates.csv",
+    "imported_at": "2026-06-08T00:00:00+08:00"
+  },
+  {
+    "id": "sample-r1004",
+    "rate_code": "R-1004",
+    "description": "Contracted warehouse handling",
+    "customer": "Greenfield Supply",
+    "carrier": "Harbor Freight",
+    "effective_from": "2024-06-01",
+    "effective_through": "2026-04-30",
+    "source_file": "sample-rates.csv",
+    "imported_at": "2026-06-08T00:00:00+08:00"
+  }
+]

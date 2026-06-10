@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>File Upload</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <section class="upload-panel" aria-labelledby="page-title">
+        <div class="heading">
+          <p class="eyebrow">Upload Center</p>
+          <h1 id="page-title">Upload your files</h1>
+          <p class="intro">Drag files here or choose them from your computer.</p>
+        </div>
+
+        <form class="drop-zone" id="uploadForm">
+          <input id="fileInput" type="file" multiple />
+          <label for="fileInput" class="drop-label">
+            <span class="upload-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" role="img">
+                <path d="M12 3v12m0-12 4.5 4.5M12 3 7.5 7.5" />
+                <path d="M5 15v3a3 3 0 0 0 3 3h8a3 3 0 0 0 3-3v-3" />
+              </svg>
+            </span>
+            <span class="drop-title">Drop files to upload</span>
+            <span class="drop-copy">or click to browse</span>
+          </label>
+        </form>
+
+        <div class="toolbar">
+          <span id="fileCount">No files selected</span>
+          <button class="ghost-button" id="clearButton" type="button" disabled>Clear all</button>
+        </div>
+
+        <ul class="file-list" id="fileList" aria-live="polite"></ul>
+      </section>
+    </main>
+
+    <template id="fileTemplate">
+      <li class="file-card">
+        <div class="preview" data-preview></div>
+        <div class="file-info">
+          <div class="file-topline">
+            <strong data-name></strong>
+            <button class="icon-button" type="button" data-remove aria-label="Remove file">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M18 6 6 18M6 6l12 12" />
+              </svg>
+            </button>
+          </div>
+          <span data-meta></span>
+          <span class="status" data-status></span>
+          <div class="progress" aria-hidden="true"><span data-progress></span></div>
+        </div>
+      </li>
+    </template>
+
+    <script src="script.js"></script>
+  </body>
+</html>

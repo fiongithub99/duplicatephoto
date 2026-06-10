@@ -1,0 +1,405 @@
+:root {
+  color-scheme: light;
+  font-family:
+    Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+    sans-serif;
+  background: #eef2f5;
+  color: #172027;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  margin: 0;
+  background:
+    linear-gradient(135deg, rgba(38, 136, 118, 0.16), transparent 32%),
+    linear-gradient(315deg, rgba(214, 83, 62, 0.14), transparent 30%),
+    #eef2f5;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+.shell {
+  width: min(920px, calc(100% - 32px));
+  margin: 0 auto;
+  padding: 48px 0;
+}
+
+.upload-panel {
+  display: grid;
+  gap: 22px;
+  padding: clamp(24px, 4vw, 44px);
+  border: 1px solid rgba(23, 32, 39, 0.1);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.86);
+  box-shadow: 0 22px 70px rgba(23, 32, 39, 0.12);
+}
+
+.heading {
+  display: grid;
+  gap: 8px;
+}
+
+.account-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  color: #58646d;
+  font-size: 0.94rem;
+}
+
+.eyebrow,
+.intro {
+  margin: 0;
+}
+
+.eyebrow {
+  color: #237462;
+  font-size: 0.82rem;
+  font-weight: 750;
+  letter-spacing: 0;
+  text-transform: uppercase;
+}
+
+h1 {
+  margin: 0;
+  font-size: clamp(2.1rem, 6vw, 4.3rem);
+  line-height: 0.98;
+  letter-spacing: 0;
+}
+
+.intro {
+  max-width: 58ch;
+  color: #58646d;
+  font-size: 1.05rem;
+}
+
+.drop-zone {
+  position: relative;
+}
+
+#fileInput {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+}
+
+.drop-label {
+  display: grid;
+  min-height: 260px;
+  place-items: center;
+  align-content: center;
+  gap: 12px;
+  padding: 32px;
+  border: 2px dashed #91b0a9;
+  border-radius: 8px;
+  background: #f8fbfa;
+  color: #172027;
+  cursor: pointer;
+  transition:
+    border-color 160ms ease,
+    background 160ms ease,
+    transform 160ms ease;
+}
+
+.drop-zone.is-dragging .drop-label,
+.drop-label:hover,
+#fileInput:focus-visible + .drop-label {
+  border-color: #237462;
+  background: #edf7f4;
+  transform: translateY(-1px);
+}
+
+.upload-icon {
+  display: grid;
+  width: 68px;
+  height: 68px;
+  place-items: center;
+  border-radius: 8px;
+  background: #237462;
+  color: #fff;
+}
+
+.upload-icon svg,
+.icon-button svg {
+  width: 28px;
+  height: 28px;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 2;
+}
+
+.drop-title {
+  font-size: 1.2rem;
+  font-weight: 800;
+}
+
+.drop-copy {
+  color: #66727b;
+}
+
+.toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  color: #58646d;
+}
+
+.ghost-button,
+.icon-button {
+  border: 0;
+  background: transparent;
+  color: #237462;
+  cursor: pointer;
+}
+
+.ghost-button {
+  min-height: 40px;
+  padding: 0 4px;
+  font-weight: 750;
+}
+
+.ghost-button:disabled {
+  color: #9ca7ad;
+  cursor: not-allowed;
+}
+
+.auth-shell {
+  display: grid;
+  min-height: 100vh;
+  align-items: center;
+}
+
+.auth-panel {
+  max-width: 520px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+.auth-form {
+  display: grid;
+  gap: 16px;
+}
+
+.auth-form label {
+  display: grid;
+  gap: 8px;
+  color: #58646d;
+  font-weight: 750;
+}
+
+.auth-form input {
+  width: 100%;
+  min-height: 48px;
+  border: 1px solid rgba(23, 32, 39, 0.16);
+  border-radius: 8px;
+  padding: 0 14px;
+  background: #fff;
+  color: #172027;
+}
+
+.auth-form input:focus {
+  border-color: #237462;
+  outline: 3px solid rgba(35, 116, 98, 0.16);
+}
+
+.primary-button {
+  min-height: 48px;
+  border: 0;
+  border-radius: 8px;
+  background: #237462;
+  color: #fff;
+  cursor: pointer;
+  font-weight: 850;
+}
+
+.primary-button:hover,
+.primary-button:focus-visible {
+  background: #1c5f51;
+}
+
+.form-message {
+  min-height: 1.4em;
+  margin: 0;
+  color: #66727b;
+}
+
+.form-message[data-state="success"] {
+  color: #237462;
+  font-weight: 750;
+}
+
+.form-message[data-state="error"] {
+  color: #b53628;
+  font-weight: 750;
+}
+
+.text-link {
+  color: #237462;
+  font-weight: 750;
+  text-decoration: none;
+}
+
+.text-link:hover,
+.text-link:focus-visible {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.file-list {
+  display: grid;
+  gap: 12px;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.file-card {
+  display: grid;
+  grid-template-columns: 68px minmax(0, 1fr);
+  gap: 16px;
+  align-items: center;
+  padding: 12px;
+  border: 1px solid rgba(23, 32, 39, 0.1);
+  border-radius: 8px;
+  background: #fff;
+}
+
+.preview {
+  display: grid;
+  width: 68px;
+  aspect-ratio: 1;
+  place-items: center;
+  overflow: hidden;
+  border-radius: 8px;
+  background: #eef2f5;
+  color: #237462;
+  font-size: 0.78rem;
+  font-weight: 850;
+}
+
+.preview img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.file-info {
+  display: grid;
+  min-width: 0;
+  gap: 8px;
+}
+
+.file-topline {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.file-topline strong {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.file-topline a {
+  color: #172027;
+  text-decoration: none;
+}
+
+.file-topline a:hover,
+.file-topline a:focus-visible {
+  color: #237462;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.icon-button {
+  display: grid;
+  width: 36px;
+  height: 36px;
+  flex: 0 0 36px;
+  place-items: center;
+  border-radius: 8px;
+}
+
+.icon-button:hover,
+.icon-button:focus-visible {
+  background: #f0f5f3;
+}
+
+[data-meta],
+.status {
+  color: #66727b;
+  font-size: 0.92rem;
+}
+
+.status {
+  min-height: 1.2em;
+}
+
+.status[data-state="success"] {
+  color: #237462;
+  font-weight: 750;
+}
+
+.status[data-state="error"] {
+  color: #b53628;
+  font-weight: 750;
+}
+
+.progress {
+  height: 8px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: #e5ece9;
+}
+
+.progress span {
+  display: block;
+  width: 0;
+  height: 100%;
+  border-radius: inherit;
+  background: #d6533e;
+  transition: width 500ms ease;
+}
+
+@media (max-width: 620px) {
+  .shell {
+    width: min(100% - 20px, 920px);
+    padding: 20px 0;
+  }
+
+  .upload-panel {
+    padding: 20px;
+  }
+
+  .drop-label {
+    min-height: 220px;
+    padding: 24px 16px;
+  }
+
+  .toolbar {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .account-bar {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}

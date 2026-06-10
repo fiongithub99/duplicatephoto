@@ -1,0 +1,13 @@
+From: no-reply@local-upload.test
+To: user@example.com
+Subject: Reset your Upload Center password
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+
+Use this link to reset your password:
+
+http://localhost:8082/new-password.html?token=3DYiE0UMDxqKU7IiI0GUl_2m1CcxmKi=
+5AYCHs_hNMK39A
+
+If you did not request this, you can ignore this email.

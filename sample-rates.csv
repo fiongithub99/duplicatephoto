@@ -1,0 +1,5 @@
+Rate Code,Rate Description,Customer,Carrier,Effective Date From,Effective Date Through (Expiry Date)
+R-1001,Ocean freight base rate,Aster Foods,BlueLine Logistics,2025-01-01,2027-01-15
+R-1002,Regional trucking lane,Northstar Retail,Metro Carrier,2025-09-01,2026-11-20
+R-1003,Expedited air surcharge,Vertex Medical,SkyBridge Air,2026-01-01,2026-08-28
+R-1004,Contracted warehouse handling,Greenfield Supply,Harbor Freight,2024-06-01,2026-04-30

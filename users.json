@@ -1,0 +1,12 @@
+{
+  "users": [
+    {
+      "email": "user@example.com",
+      "name": "Demo User",
+      "password": {
+        "salt": "cdb65c502e8cb0eda77aaa093408b7de",
+        "hash": "c64c47a0fc77268192a1e371d1cf70531f6a945d4f5a9cc79f7e6f892db26058"
+      }
+    }
+  ]
+}
