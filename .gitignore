@@ -1,0 +1,11 @@
+__pycache__/
+*.py[cod]
+*.log
+
+uploads/*
+!uploads/index.html
+outbox/
+
+.env
+.venv/
+venv/

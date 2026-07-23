@@ -14,8 +14,8 @@ ROOT = Path(__file__).resolve().parent
 UPLOAD_DIR = ROOT / "uploads"
 OUTBOX_DIR = ROOT / "outbox"
 USERS_FILE = ROOT / "users.json"
-HOST = "localhost"
-PORT = 8082
+HOST = os.environ.get("HOST", "0.0.0.0")
+PORT = int(os.environ.get("PORT", "8082"))
 RESET_TOKENS = {}
 
 
@@ -211,7 +211,9 @@ class UploadHandler(SimpleHTTPRequestHandler):
             if user:
                 token = secrets.token_urlsafe(32)
                 RESET_TOKENS[token] = user["email"]
-                reset_link = f"http://{HOST}:{PORT}/new-password.html?token={token}"
+                public_url = os.environ.get("RAILWAY_PUBLIC_DOMAIN")
+                reset_base_url = f"https://{public_url}" if public_url else f"http://localhost:{PORT}"
+                reset_link = f"{reset_base_url}/new-password.html?token={token}"
                 outbox_file = send_reset_email(user["email"], reset_link)
                 print(f"Password reset email for {user['email']} saved to outbox/{outbox_file}")
 

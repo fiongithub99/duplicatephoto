@@ -3,64 +3,173 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>File Upload</title>
+    <title>Photo Duplicate Validator</title>
     <link rel="stylesheet" href="styles.css" />
+    <script>
+      window.__opencvReady = false;
+      window.Module = {
+        onRuntimeInitialized() {
+          window.__opencvReady = true;
+          window.dispatchEvent(new Event("opencv-ready"));
+        },
+      };
+    </script>
+    <script async src="https://docs.opencv.org/4.9.0/opencv.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
   </head>
   <body>
-    <main class="shell">
-      <section class="upload-panel" aria-labelledby="page-title">
-        <div class="account-bar">
-          <span id="userEmail"></span>
-          <button class="ghost-button" id="logoutButton" type="button">Logout</button>
+    <main class="app-shell">
+      <section class="control-band" aria-labelledby="appTitle">
+        <div class="title-block">
+          <span class="eyebrow">Near Duplicate Photo Review</span>
+          <h1 id="appTitle">Validate cropped, resized, and changed-person photos</h1>
+          <p>
+            Upload manpower or site photos. The app compares every photo with every other photo,
+            scores similarity, and creates a report with duplicate risk by filename.
+          </p>
         </div>
 
-        <div class="heading">
-          <p class="eyebrow">Upload Center</p>
-          <h1 id="page-title">Upload your files</h1>
-          <p class="intro">Drag files here or choose them from your computer.</p>
-        </div>
-
-        <form class="drop-zone" id="uploadForm">
-          <input id="fileInput" type="file" multiple />
-          <label for="fileInput" class="drop-label">
-            <span class="upload-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" role="img">
-                <path d="M12 3v12m0-12 4.5 4.5M12 3 7.5 7.5" />
+        <div class="upload-panel">
+          <label class="drop-zone" id="dropZone">
+            <input id="photoInput" type="file" accept="image/*" multiple />
+            <span class="drop-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24">
+                <path d="M12 3v12m0-12 4 4m-4-4-4 4" />
                 <path d="M5 15v3a3 3 0 0 0 3 3h8a3 3 0 0 0 3-3v-3" />
               </svg>
             </span>
-            <span class="drop-title">Drop files to upload</span>
-            <span class="drop-copy">or click to browse</span>
+            <strong>Drop photos here or choose files</strong>
+            <small>JPG, PNG, WebP. Works locally in your browser.</small>
           </label>
-        </form>
 
-        <div class="toolbar">
-          <span id="fileCount">No files selected</span>
-          <button class="ghost-button" id="clearButton" type="button" disabled>Clear all</button>
-        </div>
+          <div class="settings-grid">
+            <label>
+              Duplicate threshold
+              <input id="duplicateThreshold" type="range" min="60" max="98" value="88" />
+              <span id="duplicateThresholdValue">88%</span>
+            </label>
+            <label>
+              Manual review threshold
+              <input id="reviewThreshold" type="range" min="40" max="90" value="72" />
+              <span id="reviewThresholdValue">72%</span>
+            </label>
+            <label class="check-row">
+              <input id="ignorePeople" type="checkbox" checked />
+              Reduce person-count penalty
+            </label>
+          </div>
 
-        <ul class="file-list" id="fileList" aria-live="polite"></ul>
-      </section>
-    </main>
-
-    <template id="fileTemplate">
-      <li class="file-card">
-        <div class="preview" data-preview></div>
-        <div class="file-info">
-          <div class="file-topline">
-            <strong data-name></strong>
-            <button class="icon-button" type="button" data-remove aria-label="Remove file">
+          <div class="action-row">
+            <button class="primary-button" id="runButton" type="button" disabled>
               <svg viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M18 6 6 18M6 6l12 12" />
+                <path d="M4 12h16" />
+                <path d="m14 6 6 6-6 6" />
               </svg>
+              Run validation
+            </button>
+            <button class="ghost-button" id="clearButton" type="button" disabled>
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M3 6h18" />
+                <path d="M8 6V4h8v2m-9 0 1 15h8l1-15" />
+              </svg>
+              Clear
             </button>
           </div>
-          <span data-meta></span>
-          <span class="status" data-status></span>
-          <div class="progress" aria-hidden="true"><span data-progress></span></div>
         </div>
-      </li>
-    </template>
+      </section>
+
+      <section class="status-strip" aria-live="polite">
+        <article>
+          <span>Photos</span>
+          <strong id="photoCount">0</strong>
+        </article>
+        <article>
+          <span>Comparisons</span>
+          <strong id="comparisonCount">0</strong>
+        </article>
+        <article>
+          <span>Probable duplicates</span>
+          <strong id="duplicateCount">0</strong>
+        </article>
+        <article>
+          <span>Engine</span>
+          <strong id="engineStatus">Loading CV</strong>
+        </article>
+      </section>
+
+      <section class="workspace-grid">
+        <section class="panel" aria-labelledby="photosTitle">
+          <div class="panel-heading">
+            <div>
+              <h2 id="photosTitle">Photo set</h2>
+              <p>Each card shows detected faces where browser support is available.</p>
+            </div>
+          </div>
+          <div class="photo-grid" id="photoGrid">
+            <div class="empty-state">Upload at least two photos to start validation.</div>
+          </div>
+        </section>
+
+        <section class="panel report-panel" aria-labelledby="summaryTitle">
+          <div class="panel-heading">
+            <div>
+              <h2 id="summaryTitle">Highest-risk matches</h2>
+              <p>Ranked by combined similarity score.</p>
+            </div>
+          </div>
+          <div class="match-list" id="matchList">
+            <div class="empty-state">No comparison has been run yet.</div>
+          </div>
+        </section>
+      </section>
+
+      <section class="panel table-panel" aria-labelledby="reportTitle">
+        <div class="panel-heading">
+          <div>
+            <h2 id="reportTitle">Full report</h2>
+            <p>Every photo compared with every other photo, including similarity percentage and reason.</p>
+          </div>
+          <div class="download-actions">
+            <button class="ghost-button" id="downloadZipButton" type="button" disabled>
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M4 7h6l2 2h8v10H4V7Z" />
+                <path d="M12 12v5m0 0 3-3m-3 3-3-3" />
+              </svg>
+              ZIP over 70%
+            </button>
+            <button class="ghost-button" id="downloadButton" type="button" disabled>
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 3v12m0 0 4-4m-4 4-4-4" />
+                <path d="M5 21h14" />
+              </svg>
+              CSV
+            </button>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Photo A</th>
+                <th>Photo B</th>
+                <th>Similarity</th>
+                <th>Result</th>
+                <th>Hash</th>
+                <th>Crop</th>
+                <th>Feature</th>
+                <th>People</th>
+                <th>Reason</th>
+              </tr>
+            </thead>
+            <tbody id="reportRows">
+              <tr>
+                <td class="empty-state" colspan="9">Run validation to generate the report.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
 
     <script src="script.js"></script>
   </body>
